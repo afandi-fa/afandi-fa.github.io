@@ -1,0 +1,203 @@
+/* ---------- 1. FONT ---------- */
+@font-face {
+  font-family: "Albert Sans";
+  src: url("/assets/fonts/albertsans_var.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+/* ---------- 2. DESIGN TOKENS ---------- */
+:root {
+  --bg-color: #C2A583;
+  --accent-color: #0E1F17;
+  --footer-color: #B99E7E;
+  --highlight-color: rgb(210, 144, 144);
+
+  --bg-lighten-8: #B29879;
+  --bg-lighten-24: #937D64;
+
+  --button-color: #0E1F17;
+  --button-hover-color: #35413F;
+  --button-text-color: var(--bg-color);
+
+  --font-heading: "Albert Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Albert Sans", ui-sans-serif, system-ui, sans-serif;
+
+  --h1-size: 2.25rem;
+  --h2-size: 1.625rem;
+  --p-size: 1rem;
+
+  --selection-bg: #5436CB;
+  --selection-fg: #FFFFFF;
+
+  --max-width: 900px;
+  --gap: 1.5rem;
+}
+
+@media (min-width: 640px) {
+  :root {
+    --h1-size: 2.53125rem;
+    --h2-size: 1.828125rem;
+  }
+}
+@media (min-width: 1024px) {
+  :root {
+    --h1-size: 2.8125rem;
+    --h2-size: 2.03125rem;
+  }
+}
+
+/* ---------- 3. RESET DASAR ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg-color);
+  color: var(--accent-color);
+  font-size: 16px;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Seleksi teks */
+::selection {
+  background-color: var(--selection-bg);
+  color: var(--selection-fg);
+}
+
+/* ---------- 4. NAVBAR ---------- */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  gap: 2rem;
+  padding: 1rem var(--gap);
+  background-color: var(--bg-color);
+  border-bottom: 1px solid var(--bg-lighten-24);
+}
+
+nav a {
+  font-weight: 600;
+  padding-block: 0.25rem;
+  position: relative;
+}
+
+nav a:hover {
+  text-decoration: underline;
+  text-underline-offset: 8px;
+  text-decoration-thickness: 1px;
+}
+
+/* ---------- 5. SECTION UMUM ---------- */
+section {
+  max-width: var(--max-width);
+  margin-inline: auto;
+  padding: 4rem var(--gap);
+}
+
+section h1 {
+  font-family: var(--font-heading);
+  font-size: var(--h1-size);
+  font-weight: 500;
+  line-height: 1.15;
+  margin-top: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+section h2 {
+  font-family: var(--font-heading);
+  font-size: var(--h2-size);
+  font-weight: 500;
+  line-height: 1.15;
+  margin-bottom: 1rem;
+}
+
+section p {
+  font-size: var(--p-size);
+  line-height: 1.6;
+  margin-bottom: 1rem;
+}
+
+/* ---------- 6. SECTION: ABOUT ---------- */
+#about img {
+  width: 180px;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 4px solid var(--accent-color);
+}
+
+#about ol {
+  list-style: lower-roman inside;
+  margin-top: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+#about ol li {
+  padding-left: 0.25rem;
+}
+
+/* ---------- 7. SECTION: PROJECTS ---------- */
+#projects {
+  background-color: var(--bg-lighten-8);
+  border-radius: 1rem;
+}
+
+/* ---------- 8. SECTION: CONTACT ---------- */
+#contact {
+  border-top: 1px solid var(--bg-lighten-24);
+}
+
+#contact p {
+  font-weight: 600;
+}
+
+/* ---------- 9. RESPONSIVE ---------- */
+@media (min-width: 640px) {
+  nav {
+    padding-inline: 3rem;
+  }
+
+  section {
+    padding-inline: 3rem;
+  }
+
+  #about {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 2rem;
+    align-items: start;
+  }
+
+  #about img {
+    grid-row: 1 / 3;
+  }
+
+  #about h1 {
+    margin-top: 0;
+  }
+}
